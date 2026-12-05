@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>イナダハルのゲーム</title>
+<style>
+:root{
+  --sky1:#8fd3ff;--sky2:#e4f6ff;--sea1:#2fa0d6;--sea2:#0a4a86;--wave:rgba(16,110,170,.92);
+  --sun:#ffd95a;--sky-text:#0d3556;--sea-text:#eaf7ff;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --sky1:#0b1730;--sky2:#26406b;--sea1:#123a66;--sea2:#050f22;--wave:rgba(10,45,90,.95);
+    --sun:#f3efd0;--sky-text:#e8f1ff;--sea-text:#d7e8ff;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --sky1:#0b1730;--sky2:#26406b;--sea1:#123a66;--sea2:#050f22;--wave:rgba(10,45,90,.95);
+  --sun:#f3efd0;--sky-text:#e8f1ff;--sea-text:#d7e8ff;color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--sea2);color:var(--sea-text);
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",Meiryo,sans-serif;
+  line-height:1.6;
+}
+.sky{
+  position:relative;overflow:hidden;text-align:center;color:var(--sky-text);
+  background:linear-gradient(var(--sky1),var(--sky2));padding:64px 20px 72px;
+}
+.sun{position:absolute;right:12%;top:26px;width:70px;height:70px;border-radius:50%;background:var(--sun);box-shadow:0 0 50px 12px var(--sun);opacity:.85}
+.sky .role{position:relative;font-size:13px;letter-spacing:.14em;opacity:.8}
+.sky h1{position:relative;font-size:clamp(28px,6vw,44px);margin:8px 0 10px;line-height:1.25}
+.sky p{position:relative;margin:0}
+.sea{background:linear-gradient(var(--sea1),var(--sea2));padding:44px 20px 40px;min-height:60vh}
+.grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px 20px;justify-items:center}
+.ship{position:relative;width:100%;max-width:270px;padding-top:8px}
+.bob{position:relative;margin-bottom:20px;transform-origin:50% 100%;animation:bob 4.6s ease-in-out infinite}
+.ship:nth-child(2) .bob,.ship:nth-child(2) .waves svg{animation-delay:-1.6s}
+.ship:nth-child(3) .bob,.ship:nth-child(3) .waves svg{animation-delay:-3.1s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+.mast{position:absolute;left:50%;top:-14px;bottom:30px;width:6px;margin-left:-3px;background:#6b4423;border-radius:3px;z-index:0}
+.mast::after{content:"";position:absolute;top:0;left:6px;border-left:26px solid #ef5350;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.sail{
+  position:relative;z-index:1;margin:14px 22px 0;padding:22px 14px 30px;text-align:center;color:#2b2118;
+  background:linear-gradient(#ffffff,#f1ece2);border-radius:6px 6px 50% 50%/6px 6px 16% 16%;
+  box-shadow:0 4px 10px rgba(0,0,0,.18);
+}
+.no{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;color:#c0661a}
+.sail h3{margin:4px 0 0;font-size:18px;line-height:1.4}
+.hull{
+  position:relative;z-index:2;margin-top:-2px;padding:12px 30px 16px;text-align:center;
+  background:linear-gradient(#8a5a33,#5a3719);clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);
+}
+.btn{
+  display:inline-block;text-decoration:none;font-weight:700;font-size:14px;
+  background:#ffc233;color:#2b1a05;padding:8px 16px;border-radius:999px;
+}
+.btn:hover{background:#ffd566}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.waves{position:absolute;left:-12%;right:-12%;bottom:0;height:46px;overflow:hidden;pointer-events:none;z-index:3}
+.waves svg{display:block;width:200%;height:100%;fill:var(--wave);animation:wave 6s linear infinite}
+@keyframes wave{to{transform:translateX(-50%)}}
+.more{margin:44px 0 0;text-align:center}
+.more a{color:var(--sea-text)}
+footer{margin-top:36px;text-align:center;font-size:13px;opacity:.75}
+@media (prefers-reduced-motion:reduce){.bob,.waves svg{animation:none}}
+</style>
+</head>
+<body>
+<header class="sky">
+  <div class="sun"></div>
+  <div class="role">PLANNER / PROGRAMMER</div>
+  <h1>イナダハルのゲーム</h1>
+  <p>船に乗って、ゲームの世界へ出航しよう。</p>
+</header>
+
+<main class="sea">
+  <div class="grid">
+    <article class="ship">
+      <div class="bob">
+        <div class="mast"></div>
+        <div class="sail"><span class="no">01</span><h3>ダッシュしろ！ハムスター！</h3></div>
+        <div class="hull"><a class="btn" href="https://unityroom.com/games/dash_hamster" target="_blank" rel="noopener">遊ぶ</a></div>
+      </div>
+      <div class="waves"><svg viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q75 6 150 30T300 30T450 30T600 30T750 30T900 30T1050 30T1200 30V60H0Z"/></svg></div>
+    </article>
+    <article class="ship">
+      <div class="bob">
+        <div class="mast"></div>
+        <div class="sail"><span class="no">02</span><h3>頭字語クイズ</h3></div>
+        <div class="hull"><a class="btn" href="https://unityroom.com/games/acronym_quiz" target="_blank" rel="noopener">遊ぶ</a></div>
+      </div>
+      <div class="waves"><svg viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q75 6 150 30T300 30T450 30T600 30T750 30T900 30T1050 30T1200 30V60H0Z"/></svg></div>
+    </article>
+    <article class="ship">
+      <div class="bob">
+        <div class="mast"></div>
+        <div class="sail"><span class="no">03</span><h3>恐竜ゲーム</h3></div>
+        <div class="hull"><a class="btn" href="https://unityroom.com/games/t-rex_game_test" target="_blank" rel="noopener">遊ぶ</a></div>
+      </div>
+      <div class="waves"><svg viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30Q75 6 150 30T300 30T450 30T600 30T750 30T900 30T1050 30T1200 30V60H0Z"/></svg></div>
+    </article>
+  </div>
+
+  <p class="more"><a href="https://unityroom.com/users/6rdy42xhics1g9u7ojql" target="_blank" rel="noopener">unityroomのプロフィールを見る</a></p>
+  <footer>© イナダハル</footer>
+</main>
+</body>
+</html>
